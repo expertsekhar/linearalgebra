@@ -1,42 +1,32 @@
-# LinearQuest V3 — Interactive Gamified Linear Algebra Platform
+# LinearQuest — Gamified Linear Algebra Learning Platform (V4)
 
-Companion website for **Gamified Linear Algebra: A Handbook for AI Practitioners** by Satya Sekhar Das Mandal.
+Companion learning platform for **Gamified Linear Algebra: A Handbook for AI Practitioners**.
 
-## What's included
-- Dashboard with XP, ranks, badges and chapter progress
-- All 30 chapters grouped into five parts
-- Chapter missions with objectives and practical tasks
-- A worked example and explanation for every chapter
-- Practice arena with instant feedback and XP
-- Interactive vector, matrix transformation and dot-product laboratories
-- In-browser Python 3 + NumPy coding lab powered by Pyodide
-- Six guided AI project briefs
-- Progress export/import as a JSON file
-- Responsive layout for desktop and mobile
-- Local browser progress storage
+Live site: https://expertsekhar.github.io/linearalgebra/  
+GitHub repository: https://github.com/expertsekhar/linearalgebra
 
-## Run locally
-Open `index.html` or run:
+## V4 highlights
+- All 30 chapters grouped into five parts.
+- Dedicated hands-on interactive experiment in every chapter (30 chapter-wise labs).
+- Chapter-specific Python/NumPy starter code: load it directly into the browser Python lab and run it with Pyodide.
+- Worked examples, learning objectives, chapter missions and XP rewards.
+- Practice arena, vector and matrix playgrounds, six AI project guides, badges and progress tracking.
+- Export/import learning progress as JSON.
 
-```bash
-python -m http.server 8000
-```
+## Deploy / update GitHub Pages
+1. Download and unzip this package.
+2. Open the `linearquest` folder.
+3. Upload and replace `index.html`, `styles.css`, `app.js`, and `README.md` in the repository root (`expertsekhar/linearalgebra`).
+4. Commit the changes to the `main` branch.
+5. Wait for GitHub Pages to finish deployment, then hard-refresh the site (Ctrl+Shift+R / Cmd+Shift+R).
 
-Visit `http://localhost:8000`.
+## Browser Python lab
+The Python lab uses Pyodide 0.27.7 from jsDelivr. An internet connection is required to load the runtime and NumPy the first time. Each chapter's **Load code in Python lab** button loads its matching starter script. The JavaScript chapter experiments work without waiting for Pyodide.
 
-## Deploy to GitHub Pages
-Upload `index.html`, `styles.css`, `app.js`, and `README.md` to the root of `expertsekhar/linearalgebra`. Then open **Settings → Pages**, select **Deploy from a branch**, branch `main`, folder `/(root)`, and save.
+## Progress and privacy
+Progress is stored in the current browser using localStorage. It is not synced to a server or across devices. Use Export / Import in Achievements to move progress manually. The Python runtime executes in the browser; do not paste secrets or sensitive information into code.
 
-Expected URL: https://expertsekhar.github.io/linearalgebra/
-
-## Python lab
-The Python lab loads Pyodide 0.27.7 from jsDelivr and loads NumPy on first run. It needs an internet connection. Code runs in the user's browser. It is intended for learning and experimentation, not secure execution of untrusted code. Do not enter secrets or sensitive data. Large computations may be limited by browser memory and device performance.
-
-## Progress portability
-Learner progress is saved in browser localStorage. Use **Achievements → Export progress** to download a JSON backup, and **Import progress** to restore it in another browser. There is no cloud account or cross-device automatic sync in this static version.
-
-## Cloud synchronisation
-True multi-device synchronisation requires a backend identity and database service (for example, Firebase or Supabase), project configuration, security rules and privacy decisions. This package deliberately does not include hard-coded credentials or pretend that local storage is cloud sync.
-
-## Companion repository
-https://github.com/expertsekhar/linearalgebra
+## Technical notes
+- Static HTML, CSS and JavaScript; no backend or account required.
+- No external API keys are embedded.
+- Test JavaScript syntax with `node --check app.js` before publishing.
